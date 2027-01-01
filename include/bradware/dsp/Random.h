@@ -5,12 +5,12 @@
 namespace bradware::dsp {
 
 // Fast deterministic 32-bit xorshift PRNG
-struct Xorshift32 {
+struct XORshift32 {
   static constexpr uint32_t kDefaultSeed = 0x9e3779b9u;
 
   uint32_t state = kDefaultSeed;
 
-  constexpr explicit Xorshift32(uint32_t initialSeed = kDefaultSeed)
+  constexpr explicit XORshift32(uint32_t initialSeed = kDefaultSeed)
       : state(initialSeed != 0u ? initialSeed : kDefaultSeed) {}
 
   void seed(uint32_t newSeed) { state = newSeed != 0u ? newSeed : kDefaultSeed; }

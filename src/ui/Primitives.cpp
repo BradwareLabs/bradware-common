@@ -196,8 +196,8 @@ void drawSineGlyph(juce::Graphics &g, float cx, float cy, juce::Colour colour, f
   g.strokePath(path, juce::PathStrokeType(thickness));
 }
 
-void HiDpiBackdropCache::draw(juce::Graphics &g, int logicalWidth, int logicalHeight,
-                              const std::function<void(juce::Graphics &)> &renderStatic) {
+void HighDPIBackdropCache::draw(juce::Graphics &g, int logicalWidth, int logicalHeight,
+                                const std::function<void(juce::Graphics &)> &renderStatic) {
   const int scale = juce::jlimit(1, 3, int(std::ceil(g.getInternalContext().getPhysicalPixelScaleFactor() - 0.05f)));
   if (image.isNull() || cachedScale != scale || image.getWidth() != logicalWidth * scale ||
       image.getHeight() != logicalHeight * scale) {
@@ -209,6 +209,21 @@ void HiDpiBackdropCache::draw(juce::Graphics &g, int logicalWidth, int logicalHe
   }
 
   g.drawImage(image, 0, 0, logicalWidth, logicalHeight, 0, 0, image.getWidth(), image.getHeight());
+}
+
+void drawLockBadge(juce::Graphics &g, float cx, float cy, juce::Colour colour) {
+  g.setColour(juce::Colour(0xd8101216));
+  g.fillRoundedRectangle(cx - 5.5f, cy - 5.5f, 11.f, 11.f, 2.5f);
+
+  g.setColour(colour);
+  juce::Path shackle;
+  shackle.addCentredArc(cx, cy - 1.3f, 2.2f, 2.4f, 0.f, -juce::MathConstants<float>::halfPi,
+                        juce::MathConstants<float>::halfPi, true);
+  g.strokePath(shackle, juce::PathStrokeType(1.3f));
+  g.fillRoundedRectangle(cx - 3.3f, cy - 0.8f, 6.6f, 4.8f, 1.f);
+
+  g.setColour(juce::Colour(0xff050506));
+  g.fillEllipse(cx - 0.8f, cy + 0.8f, 1.6f, 1.6f);
 }
 
 } // namespace bradware::ui

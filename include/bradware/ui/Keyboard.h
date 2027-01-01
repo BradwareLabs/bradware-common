@@ -8,8 +8,8 @@ namespace bradware::ui {
 bool isBlackKey(int midiNote);
 
 struct KeyboardStyle {
-  int firstMidiNote = 36;
-  int lastMidiNote = 96;
+  int firstMIDINote = 36;
+  int lastMIDINote = 96;
   bool velocitySensitive = true;
   float fixedVelocity = 0.8f;
   float blackKeyWidthRatio = 0.60f;

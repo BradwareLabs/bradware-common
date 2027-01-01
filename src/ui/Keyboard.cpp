@@ -10,7 +10,7 @@ bool isBlackKey(int midiNote) {
 SynthKeyboard::SynthKeyboard(juce::MidiKeyboardState &state, KeyboardStyle keyboardStyle)
     : keyboardState(state), style(keyboardStyle) {
   whiteKeyCount = 0;
-  for (int note = style.firstMidiNote; note <= style.lastMidiNote; ++note) {
+  for (int note = style.firstMIDINote; note <= style.lastMIDINote; ++note) {
     if (!isBlackKey(note))
       ++whiteKeyCount;
   }
@@ -25,7 +25,7 @@ juce::Rectangle<float> SynthKeyboard::keyBounds(int midiNote) const {
   const float totalHeight = float(getHeight());
 
   int whiteKeysBefore = 0;
-  for (int note = style.firstMidiNote; note < midiNote; ++note) {
+  for (int note = style.firstMIDINote; note < midiNote; ++note) {
     if (!isBlackKey(note))
       ++whiteKeysBefore;
   }
@@ -47,12 +47,12 @@ juce::Rectangle<float> SynthKeyboard::keyBounds(int midiNote) const {
 
 int SynthKeyboard::noteAt(juce::Point<float> position) const {
   // Prefer overlapping black keys first
-  for (int note = style.firstMidiNote; note <= style.lastMidiNote; ++note) {
+  for (int note = style.firstMIDINote; note <= style.lastMIDINote; ++note) {
     if (isBlackKey(note) && keyBounds(note).contains(position))
       return note;
   }
 
-  for (int note = style.firstMidiNote; note <= style.lastMidiNote; ++note) {
+  for (int note = style.firstMIDINote; note <= style.lastMIDINote; ++note) {
     if (!isBlackKey(note) && keyBounds(note).contains(position))
       return note;
   }
@@ -64,7 +64,7 @@ void SynthKeyboard::paint(juce::Graphics &g) {
   g.fillAll(style.bedColour);
   const float totalHeight = float(getHeight());
 
-  for (int note = style.firstMidiNote; note <= style.lastMidiNote; ++note) {
+  for (int note = style.firstMIDINote; note <= style.lastMIDINote; ++note) {
     if (isBlackKey(note))
       continue;
 
@@ -82,7 +82,7 @@ void SynthKeyboard::paint(juce::Graphics &g) {
     g.fillRoundedRectangle(rect, 2.5f);
   }
 
-  for (int note = style.firstMidiNote; note <= style.lastMidiNote; ++note) {
+  for (int note = style.firstMIDINote; note <= style.lastMIDINote; ++note) {
     if (!isBlackKey(note))
       continue;
 

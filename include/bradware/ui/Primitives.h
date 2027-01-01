@@ -36,8 +36,10 @@ void drawPolylineGlyph(juce::Graphics &g, float cx, float cy, std::initializer_l
 void drawSineGlyph(juce::Graphics &g, float cx, float cy, juce::Colour colour, float halfWidth = 6.f,
                    float peakHeight = 7.f, float thickness = 1.f);
 
+void drawLockBadge(juce::Graphics &g, float cx, float cy, juce::Colour colour = juce::Colour(0xff4fc3f7));
+
 // Cache static panel artwork at physical DPI
-class HiDpiBackdropCache {
+class HighDPIBackdropCache {
 public:
   void invalidate() {
     image = {};

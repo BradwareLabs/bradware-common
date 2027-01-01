@@ -51,7 +51,7 @@ inline float tptGain(float cutoffHz, float sampleRateHz) {
 }
 
 // Step one-pole TPT lowpass stage
-inline float stepTptLowpass(float input, float &state, float gain) {
+inline float stepTPTLowpass(float input, float &state, float gain) {
   const float delta = (input - state) * gain;
   const float lowpass = delta + state;
   state = lowpass + delta;
